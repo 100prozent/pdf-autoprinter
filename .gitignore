@@ -1,0 +1,26 @@
+# Python / uv
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Build / PyInstaller
+build/
+dist/
+*.exe
+
+# Lokale Konfiguration, Logs & Tools
+config.yaml
+*.log
+logs/
+tools/SumatraPDF*.exe
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

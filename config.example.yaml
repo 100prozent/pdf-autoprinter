@@ -1,0 +1,53 @@
+# Beispielkonfiguration für PDF-AutoPrinter
+# Kopiere diese Datei nach config.yaml oder passe sie direkt über das Einstellungsfenster an.
+
+# Ordner, der auf neue PDF-Dateien überwacht wird (leer = Standard-Downloads-Ordner)
+watch_dir: ""
+
+# Zielordner für erfolgreich gedruckte PDFs (leer = <watch_dir>/gedruckt)
+archive_dir: ""
+
+# Pfad zu SumatraPDF.exe (leer = automatische Suche neben der App / in tools/ / im System)
+sumatra_path: ""
+
+# Beim Start sofort aktiv sein oder pausiert starten
+start_paused: false
+
+# Windows-Tray-Benachrichtigungen bei jedem gedruckten Dokument anzeigen
+notifications: true
+
+# Testmodus: Druckt nicht wirklich, sondern protokolliert nur die Aktion und archiviert optional
+dry_run: false
+
+# Wartezeit in Sekunden, bis eine neue PDF-Datei stabil (vollständig heruntergeladen) ist
+stability_wait_seconds: 0.8
+stability_timeout_seconds: 30.0
+
+# Druck-Timeout in Sekunden für SumatraPDF
+print_timeout_seconds: 60.0
+
+# Regeln werden von oben nach unten geprüft – die ERSTE passende Regel gewinnt.
+# PDFs, auf die keine Regel passt, werden ignoriert und bleiben im Download-Ordner liegen.
+rules:
+  - name: "Versandetiketten"
+    pattern: "*etikett*"
+    is_regex: false
+    case_sensitive: false
+    printer: "Zebra Etikettendrucker"
+    copies: 1
+    # SumatraPDF print-settings (optional), z. B.: "noscale", "fit", "shrink",
+    # "duplex", "duplexshort", "duplexlong", "monochrome", "color", "paper=A4"
+    print_settings: "noscale"
+    # Optionaler Unterordner im Archiv-Ordner (leer = direkt im archive_dir)
+    archive_subdir: "etiketten"
+    enabled: true
+
+  - name: "Lieferscheine & Rechnungen"
+    pattern: "*lieferschein*"
+    is_regex: false
+    case_sensitive: false
+    printer: "HP LaserJet Büro"
+    copies: 1
+    print_settings: "fit,duplex"
+    archive_subdir: "dokumente"
+    enabled: true

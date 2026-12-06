@@ -1,0 +1,52 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pdf-autoprinter"
+version = "0.1.0"
+description = "Windows System-Tray-Tool zum automatischen Drucken heruntergeladener PDFs anhand von Dateinamen-Regeln."
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "100prozent" }]
+requires-python = ">=3.10"
+dependencies = [
+    "pillow>=10.0.0",
+    "pystray>=0.19.5",
+    "pyyaml>=6.0.1",
+    "watchdog>=4.0.0",
+    "pywin32>=306; sys_platform == 'win32'",
+]
+
+[project.urls]
+Repository = "https://github.com/100prozent/pdf-autoprinter"
+Issues = "https://github.com/100prozent/pdf-autoprinter/issues"
+
+[project.scripts]
+pdf-autoprinter = "pdf_autoprinter.main:main"
+
+[project.gui-scripts]
+pdf-autoprinter-gui = "pdf_autoprinter.main:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.6.0",
+]
+build = [
+    "pyinstaller>=6.10.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pdf_autoprinter"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
